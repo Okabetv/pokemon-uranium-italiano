@@ -1,0 +1,22 @@
+name: Prepare Winter Patch release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag
+        required: true
+        type: string
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+concurrency:
+  group: winter-patch-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  package:
+    uses: Okabetv/the-winter-patch/.github/workflows/package.yml@450702210091fdcbd8a29c32ea05953cb6e531f1
+    with:
+      tag: ${{ github.event.release.tag_name || inputs.tag }}
